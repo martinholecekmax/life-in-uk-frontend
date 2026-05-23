@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useTopics } from '../data/hooks/useQuestions'
 import { useCreateSession, type SessionMode } from '../data/hooks/useSession'
 import { useOverview } from '../data/hooks/useHome'
@@ -7,7 +7,6 @@ import TopicDrillSelector from '../components/TopicDrillSelector'
 
 export default function Study() {
   const navigate = useNavigate()
-  const [searchParams] = useSearchParams()
   const [selectedTopics, setSelectedTopics] = useState<string[]>([])
   const [topicCount, setTopicCount] = useState(10)
   const [mixedCount, setMixedCount] = useState(20)
