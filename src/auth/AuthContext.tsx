@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { authLogin, authLogout, authMe, authRegister, clearToken, getToken, setToken, type AuthUser } from '../lib/api'
 
 interface AuthState {
@@ -25,28 +25,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .finally(() => setLoading(false))
   }, [])
 
-  const login = async (email: string, password: string) => {
+  const login = useCallback(async (email: string, password: string) => {
     const res = await authLogin(email, password)
     setToken(res.token)
     setUser(res.user)
-  }
+  }, [])
 
-  const register = async (name: string, email: string, password: string) => {
+  const register = useCallback(async (name: string, email: string, password: string) => {
     const res = await authRegister(name, email, password)
     setToken(res.token)
     setUser(res.user)
-  }
+  }, [])
 
-  const logout = async () => {
+  const logout = useCallback(async () => {
     try { await authLogout() } catch {}
     clearToken()
     setUser(null)
-  }
+  }, [])
 
-  const refreshUser = async () => {
+  const refreshUser = useCallback(async () => {
     if (!getToken()) return
     try { setUser(await authMe()) } catch {}
-  }
+  }, [])
 
   return (
     <AuthContext.Provider value={{ user, loading, login, register, logout, refreshUser }}>

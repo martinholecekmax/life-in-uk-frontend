@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { useSettings, useUpdateSettings } from '../data/hooks/useSettings'
@@ -17,7 +17,7 @@ function applyTheme(mode: ThemeMode) {
 }
 
 const Section = ({ label }: { label: string }) => (
-  <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 mt-4 mb-1">{label}</p>
+  <p className="pt-4 pb-2 text-xs uppercase tracking-wide text-slate-500 first:pt-0 dark:text-slate-400">{label}</p>
 )
 
 const Card = ({ children }: { children: React.ReactNode }) => (
@@ -32,10 +32,14 @@ const Row = ({ children }: { children: React.ReactNode }) => (
 
 export default function Settings() {
   const navigate = useNavigate()
-  const { user, logout } = useAuth()
+  const { user, logout, refreshUser } = useAuth()
   const { data: settings } = useSettings()
   const updateSettings = useUpdateSettings()
   const [themeMode, setThemeMode] = useState<ThemeMode>(getThemeMode)
+
+  useEffect(() => {
+    void refreshUser()
+  }, [refreshUser])
 
   const toggle = (key: 'ask_confidence' | 'tts_auto', current: boolean) => {
     updateSettings.mutate({ [key]: !current })
@@ -134,8 +138,8 @@ export default function Settings() {
       <Card>
         {LIBRARIES.map((lib) => (
           <Row key={lib.id}>
-            <button onClick={() => pickLibrary(lib.id)} className="flex w-full items-center justify-between">
-              <div>
+            <button onClick={() => pickLibrary(lib.id)} className="flex w-full items-center justify-between gap-3 text-left">
+              <div className="min-w-0 flex-1">
                 <p className="text-sm text-slate-900 dark:text-white">{lib.name}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">{lib.questionCount} questions</p>
               </div>
@@ -145,14 +149,18 @@ export default function Settings() {
         ))}
       </Card>
 
-      <Section label="Admin" />
-      <Card>
-        <Row>
-          <Link to="/admin/flags" className="w-full text-sm text-slate-900 dark:text-white py-1">
-            Review flagged questions →
-          </Link>
-        </Row>
-      </Card>
+      {user?.is_admin && (
+        <>
+          <Section label="Admin" />
+          <Card>
+            <Row>
+              <Link to="/admin/flags" className="w-full text-sm text-slate-900 dark:text-white py-1">
+                Review flagged questions →
+              </Link>
+            </Row>
+          </Card>
+        </>
+      )}
 
       <Section label="Danger Zone" />
       <Card>

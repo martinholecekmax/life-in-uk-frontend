@@ -32,7 +32,12 @@ export default function ThemeToggle() {
   const icon = mode === 'dark' ? '🌙' : mode === 'light' ? '☀️' : '💻'
 
   return (
-    <button onClick={cycle} className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-base" title={`Theme: ${mode}`}>
+    <button
+      onClick={cycle}
+      className="w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+      title={`Theme: ${mode}`}
+      aria-label={`Theme: ${mode}`}
+    >
       {icon}
     </button>
   )

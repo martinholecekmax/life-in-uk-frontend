@@ -5,6 +5,6 @@ export interface Library {
 }
 
 export const LIBRARIES: Library[] = [
-  { id: 'england', name: 'Life in the UK', questionCount: 183 },
-  { id: 'curated', name: 'Life in the UK (Curated)', questionCount: 183 },
+  { id: 'england', name: 'Life in the UK', questionCount: 709 },
+  { id: 'curated', name: 'Life in the UK (Curated)', questionCount: 1874 },
 ]

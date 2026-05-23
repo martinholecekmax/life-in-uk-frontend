@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
+import { useAuth } from '../auth/AuthContext'
 import { useQuestion, useQuestionHistory } from '../data/hooks/useQuestions'
 import { useConversation, useSendMessage, type ChatMsg } from '../data/hooks/useAI'
 
 export default function Explain() {
+  const navigate = useNavigate()
+  const { user } = useAuth()
   const { id } = useParams<{ id: string }>()
   const qid = Number(id)
+  const aiEnabled = !!user?.ai_enabled
 
   const [messages, setMessages] = useState<ChatMsg[]>([])
   const [initialized, setInitialized] = useState(false)
@@ -24,7 +28,7 @@ export default function Explain() {
 
   const { data: question } = useQuestion(qid)
   const { data: history } = useQuestionHistory(qid)
-  const { data: existing } = useConversation(qid)
+  const { data: existing } = useConversation(aiEnabled ? qid : null)
   const sendMessage = useSendMessage()
 
   const buildInitialMessage = (): string => {
@@ -83,6 +87,26 @@ export default function Explain() {
       })
       .catch(() => {})
       .finally(() => setBusy(false))
+  }
+
+  if (!aiEnabled) {
+    return (
+      <div className="space-y-4">
+        <button
+          type="button"
+          onClick={() => navigate('/review')}
+          className="text-sm font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+        >
+          &lt;- Back to review
+        </button>
+        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800">
+          <h1 className="text-xl font-bold text-slate-900 dark:text-white">AI is not enabled</h1>
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            AI explanations are not enabled for this account.
+          </p>
+        </div>
+      </div>
+    )
   }
 
   if (!question) return <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" /></div>

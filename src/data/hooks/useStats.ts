@@ -3,6 +3,9 @@ import { http } from '../../lib/api'
 
 export interface TopicAccuracy {
   topic: string
+  chapter_num: number | null
+  chapter_title: string | null
+  topic_label: string
   total_questions: number
   answered: number
   attempts: number
