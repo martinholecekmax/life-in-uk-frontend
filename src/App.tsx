@@ -13,6 +13,8 @@ import Review from './pages/Review'
 import QuestionDetail from './pages/QuestionDetail'
 import Settings from './pages/Settings'
 import Explain from './pages/Explain'
+import Flashcards from './pages/Flashcards'
+import FlashcardReview from './pages/FlashcardReview'
 import AdminFlags from './pages/AdminFlags'
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
@@ -43,6 +45,7 @@ function RequireAdmin({ children }: { children: React.ReactNode }) {
 const baseNavItems = [
   { to: '/', label: 'Home', end: true },
   { to: '/study', label: 'Study' },
+  { to: '/flashcards', label: 'Flash Cards' },
   { to: '/stats', label: 'Stats' },
   { to: '/review', label: 'Review' },
   { to: '/settings', label: 'Settings' },
@@ -130,6 +133,8 @@ export default function App() {
                   <Route path="/study" element={<Study />} />
                   <Route path="/session/:id" element={<Session />} />
                   <Route path="/session/:id/result" element={<Result />} />
+                  <Route path="/flashcards" element={<Flashcards />} />
+                  <Route path="/flashcards/review" element={<FlashcardReview />} />
                   <Route path="/stats" element={<Stats />} />
                   <Route path="/review" element={<Review />} />
                   <Route path="/question/:id" element={<QuestionDetail />} />
